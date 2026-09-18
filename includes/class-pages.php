@@ -301,7 +301,6 @@ final class Choir_Rehearsal_Pages {
 		$page_id = self::get_page_id();
 		if ( $page_id > 0 ) {
 			self::normalize_page_content( $page_id );
-			self::ensure_library_page_slug( $page_id );
 		}
 		flush_rewrite_rules( false );
 

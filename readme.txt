@@ -4,11 +4,11 @@ Tags: choir, audio, rehearsal, voice parts, music
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 0.4.60
+Stable tag: 0.4.61
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Private rehearsal library for choirs: songs, voice tracks, sticky player.
+Private rehearsal library for choirs: songs, voice tracks, optional YouTube embeds, sticky player.
 
 == Description ==
 
@@ -16,9 +16,10 @@ Choir Rehearsal helps choir members learn new pieces by voice part.
 
 * Create songs and attach unlimited voice tracks
 * Built-in voice list: backing track, bass, baritone, tenor, alto, soprano, other
-* Upload MP3/WAV files from the Media Library
+* Upload MP3/WAV files from the Media Library, or choose YouTube per track
+* Official YouTube embed on the song page (video stays visible; no download)
 * Attach a PDF score per song with page-by-page viewer
-* Frontend song list at `/rehearsal/`
+* Frontend song list at `/rehearsal/` with PDF, public, and YouTube badges
 * Sticky HTML5 player at the bottom of the page
 * Optional login-only access with Singer and Voice Leader roles (English role names)
 * REST API and MCP abilities for automation
@@ -26,6 +27,8 @@ Choir Rehearsal helps choir members learn new pieces by voice part.
 == External services ==
 
 This plugin does not require external services to work. Song data, audio, and PDF scores stay on your WordPress site.
+
+Optional **YouTube tracks** (song editor): choose YouTube as a track source and paste a URL. The song page opens the official YouTube embed player (`youtube.com`). Playback uses YouTube’s embed; no download. Subject to [YouTube Terms of Service](https://www.youtube.com/static?template=terms). No YouTube API key is required for this embed.
 
 Optional documentation link in Settings may open [rehearsal.compath.ee](https://rehearsal.compath.ee/) (Compath OÜ) for help and changelog. No site or user data is sent unless you open that page in your browser.
 
@@ -53,7 +56,17 @@ WordPress roles created on plugin activation. Names stay in English. **Singer** 
 
 Yes. Use the shortcode `[choir_rehearsal]`.
 
+= Can I use YouTube instead of an audio file? =
+
+Yes. In the song editor, set a voice track’s source to **YouTube** and paste a youtube.com or youtu.be URL. On the song page a button opens the official YouTube embed (video stays visible). This is for listening/reference only — the plugin does not download or convert YouTube audio.
+
 == Changelog ==
+
+= 0.4.61 =
+
+* Per-track Audio / YouTube source switch in the song editor
+* YouTube tracks open the official embed player on the song page (video stays visible)
+* Song list shows a YouTube icon next to PDF and public badges when a song has a YouTube track
 
 = 0.4.60 =
 

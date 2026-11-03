@@ -282,17 +282,9 @@ final class Choir_Rehearsal_Feedback {
 
 	public static function to_plain_text( string $value ): string {
 		$value = preg_replace( '/<(script|style)\b[^>]*>.*?<\/\1>/is', '', $value ) ?? $value;
-		if ( function_exists( 'wp_strip_all_tags' ) ) {
-			$value = wp_strip_all_tags( $value );
-		} else {
-			$value = strip_tags( $value );
-		}
+		$value = wp_strip_all_tags( $value );
 		$value = html_entity_decode( $value, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
-		if ( function_exists( 'wp_strip_all_tags' ) ) {
-			$value = wp_strip_all_tags( $value );
-		} else {
-			$value = strip_tags( $value );
-		}
+		$value = wp_strip_all_tags( $value );
 		$value = str_replace( array( '<', '>' ), '', $value );
 		$value = preg_replace( "/[\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F]/", '', $value ) ?? $value;
 
@@ -309,9 +301,9 @@ final class Choir_Rehearsal_Feedback {
 	}
 
 	/**
-	 * Local SureCart record used for the support request. No remote call by itself.
+	 * Local license record used for the support request. No remote call by itself.
 	 *
-	 * @param array<string, mixed> $options sc_* values from the Pro license option.
+	 * @param array<string, mixed> $options Stored public license fields.
 	 * @return array{pro: bool, status: string, license_id: string, activation_id: string, customer_id: string, purchase_id: string, order_id: string, license_key: string}
 	 */
 	public static function license_snapshot( bool $is_pro, array $options ): array {

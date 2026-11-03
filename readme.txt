@@ -1,41 +1,66 @@
 === Compath Choir Rehearsal ===
 Contributors: compath
-Tags: choir, audio, rehearsal, voice parts, music
+Tags: choir, rehearsal, voice parts, practice tracks, sheet music
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 0.4.66
+Stable tag: 0.4.71
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Private rehearsal library for choirs: songs, voice tracks, optional YouTube embeds, sticky player.
+Choir rehearsal library for voice part rehearsal: songs, practice tracks, PDF scores, and YouTube.
 
 == Description ==
 
-Choir Rehearsal helps choir members learn new pieces by voice part.
+Choir Rehearsal is a private choir library for voice part rehearsal. Singers learn their line with practice tracks and follow the score on the song page.
+
+= Voice part rehearsal =
 
 * Create songs and attach unlimited voice tracks
-* Built-in voice list: backing track, bass, baritone, tenor, alto, soprano, other
-* Upload MP3/WAV files from the Media Library, or choose YouTube per track
-* Official YouTube embed on the song page (video stays visible; no download)
-* Attach a PDF score per song with page-by-page viewer
-* Frontend song list at `/rehearsal/` with PDF, public, and YouTube badges
-* Send feedback from the song list (a confirmation email includes the case number)
-* Sticky HTML5 player at the bottom of the page
-* Optional login-only access with Singer and Voice Leader roles (English role names)
-* REST API and MCP abilities for automation
+* Built-in parts: backing track, bass, baritone, tenor, alto, and soprano, each with 1 and 2, plus Other
+* Upload an MP3 or WAV from the Media Library, or paste a YouTube link on that track
+* The song page plays the official YouTube video in place. Nothing is downloaded
+* Read a PDF score on the song page, turn pages, and open it full screen
+* Sticky player with play, pause, a waveform, seek, and close
+* Two-octave piano and a metronome from 40 to 208 BPM
+* Record from the microphone in the song editor, with the piano and metronome beside the recorder
+* Song list at /rehearsal/, with badges for a PDF, a public song, and YouTube, and search across titles
+* Keep a song private, or mark it public so guests can listen
+* Copy a share link from the song page
+* Place the library on any page with the shortcode [choir_rehearsal]
+* Singer listens. Voice Leader manages songs. Administrator opens Settings. Role names stay in English
+* The interface is in English, Estonian, and Russian
+* Signed-in members can send feedback from the song list
+
+= Sheet music and PDF copyright =
+
+Upload only scores you have the rights to use, or that are in the public domain. The plugin asks for confirmation when you attach a PDF and again when you make a song public. It records the WordPress user who confirmed and the time of that confirmation. Compath does not verify those rights. An arrangement or a published edition can still be copyrighted even when the composition is in the public domain.
+
 
 == External services ==
 
 The rehearsal library works without external services. Song data, audio, and PDF scores stay on your WordPress site.
 
-Optional **feedback** (under the song list): when someone sends feedback, the site server posts the request to `https://rehearsal.compath.ee/api/feedback.php` (Compath OÜ). The request includes the message, feedback type, name (optional), email address, WordPress role (or guest), the sender’s locale, plugin version, site home URL, WordPress version, PHP version, and non-secret Pro license identifiers when a license is active. The full license key is not sent. Compath registers a support case and emails a confirmation to the address on the form. No token is stored in the plugin. The email is used only to answer the request.
+Optional **feedback** (under the song list): when someone sends feedback, the site server posts the request to `https://rehearsal.compath.ee/api/feedback.php` (Compath OÜ). The request includes the message, feedback type, name (optional), email address, WordPress role (or guest), the sender’s locale, plugin version, site home URL, WordPress version, and PHP version. Compath registers a support case and emails a confirmation to the address on the form. No token is stored in the plugin. The email is used only to answer the request.
 
 Optional **YouTube tracks** (song editor): choose YouTube as a track source and paste a URL. The song page opens the official YouTube embed player (`youtube.com`). Playback uses YouTube’s embed; no download. Subject to [YouTube Terms of Service](https://www.youtube.com/static?template=terms). No YouTube API key is required for this embed.
 
 Optional documentation link in Settings may open [rehearsal.compath.ee](https://rehearsal.compath.ee/) (Compath OÜ) for help and changelog. No site or user data is sent unless you open that page in your browser.
 
 PDF viewing uses **Mozilla PDF.js** bundled inside the plugin (Apache-2.0). No PDF.js CDN calls are made.
+
+== Privacy ==
+
+Choir Rehearsal stores rehearsal content on your WordPress site.
+
+When someone confirms a PDF score upload, the plugin saves that WordPress user ID and the confirmation time in the song post meta `_choir_score_rights_confirmed_by` and `_choir_score_rights_confirmed_at`. When someone confirms making a song public, it saves the same kind of record in `_choir_public_rights_confirmed_by` and `_choir_public_rights_confirmed_at`.
+
+Uploaded PDF scores and audio files are stored in the site media library.
+
+
+The optional feedback form sends the data described under External services to rehearsal.compath.ee (Compath OÜ).
+
+Under Settings → Privacy, WordPress can insert suggested policy text from this plugin for the confirmation records and uploaded files.
 
 == Installation ==
 
@@ -63,11 +88,58 @@ Yes. Use the shortcode `[choir_rehearsal]`.
 
 Signed-in users see **Send feedback** under the song list. Logged-out visitors do not. Administrators and Voice Leaders also open the same form from **Choir Rehearsal → Send feedback** in wp-admin. Email is required. After a successful send, the page shows the case number and Compath emails a confirmation to that address. No GitHub token is required.
 
+= Can I upload PDF sheet music? =
+
+Yes, when you have the rights to use that score, or the score is in the public domain. The plugin asks you to confirm this when you attach a PDF and when you make a song public. It records who confirmed and when. Compath does not verify those rights. Arrangements and editions can be copyrighted even if the composition is in the public domain.
+
+
 = Can I use YouTube instead of an audio file? =
 
 Yes. In the song editor, set a voice track’s source to **YouTube** and paste a youtube.com or youtu.be URL. On the song page a button opens the official YouTube embed (video stays visible). This is for listening/reference only — the plugin does not download or convert YouTube audio.
 
+== Upgrade Notice ==
+
+= 0.4.71 =
+
+* Maintenance release.
+
+
+= 0.4.68 =
+
+* Maintenance release.
+
+= 0.4.67 =
+
+Attaching a PDF or making a song public now requires confirmation that you have rights to the score or that it is public domain. The plugin records who confirmed and when.
+
 == Changelog ==
+
+= 0.4.71 =
+
+* Maintenance release.
+
+
+= 0.4.70 =
+
+* Maintenance release.
+
+= 0.4.69 =
+
+* Maintenance release.
+
+= 0.4.68 =
+
+* Maintenance release.
+
+= 0.4.67 =
+
+* Before attaching a PDF score, require confirmation of copyright rights or public domain
+* Server rejects a new PDF without confirmation; stores confirmation audit meta
+* Before making a song public (globe), warn about PDF copyright risk and require confirmation to publish
+* Plugin listing: sheet-music copyright, who confirmed and when, and a privacy note for confirmation records and media-library files
+* WordPress.org short description highlights voice part rehearsal
+* Suggested privacy policy text for score-rights confirmation and uploaded files
+* Refresh Estonian and Russian translations for the confirmation strings
 
 = 0.4.66 =
 
@@ -80,11 +152,9 @@ Yes. In the song editor, set a voice track’s source to **YouTube** and paste a
 = 0.4.64 =
 
 * Song list: Send feedback for bugs and wishes. The page shows the case number and a confirmation is emailed to the address on the form
-* GitHub build: Pro features stay off until a SureCart license is activated under Choir Rehearsal → Pro License
 
 = 0.4.63 =
 
-* Multilingual song slugs for all editions (Lite/Pro/Demo/wporg): ICU Any-Latin for Arabic/CJK; fallback song-{id}
 * Keeps Cyrillic hex-dump repair from 0.4.62
 
 = 0.4.62 =
@@ -128,7 +198,6 @@ Yes. In the song editor, set a voice track’s source to **YouTube** and paste a
 
 = 0.4.54 =
 
-* Song editor embedded PDF preview available in Lite and Pro
 * SoftMe/Softica sticky player icon and editor PDF visibility fixes from 0.4.53
 
 = 0.4.53 =
@@ -174,8 +243,6 @@ Yes. In the song editor, set a voice track’s source to **YouTube** and paste a
 
 = 0.4.45 =
 
-* Pro: Export/Import song library backup (ZIP)
-* Pro: Fix activation fatal when backup file missing or duplicate Lite slug listed as dependency
 * Clearer duplicate-plugin admin notice
 
 = 0.4.44 =
@@ -272,7 +339,6 @@ Yes. In the song editor, set a voice track’s source to **YouTube** and paste a
 * WordPress.org ready: disable GitHub self-updater in .org packages
 * Bundle PDF.js locally (no third-party CDN for scripts)
 * Settings: WordPress.org builds show “Updates via WordPress.org”
-* Document external Pro storefront link in readme
 
 = 0.4.21 =
 * Fix: updater treats non-2xx GitHub API responses as failures (rate limits no longer look like empty release lists)
@@ -310,15 +376,13 @@ Yes. In the song editor, set a voice track’s source to **YouTube** and paste a
 
 = 0.4.14 =
 * Sticky player: close (×) button on the right — hides the player so mobile Update / content is reachable
-* Pro: PDF icon after song titles that have an attached score
 
 = 0.4.13 =
 * Mobile song editor: keep “Back to song list” at the top (visible with sticky player)
-* Pro: View PDF floating panel in the song editor so you can record while reading the score
 
 = 0.4.12 =
-* Song editor Play preview is Pro-only
-* Pro benefits copy mentions editor Play everywhere relevant
+
+* Maintenance release.
 
 = 0.4.11 =
 * Song editor: Play button on voice tracks opens the sticky player
@@ -334,32 +398,34 @@ Yes. In the song editor, set a voice track’s source to **YouTube** and paste a
 * Settings: Delete all songs with Yes/No confirmation (removes tracks, media, songs)
 
 = 0.4.7 =
-* Pro search: match Cyrillic and other Unicode song titles (not only Latin)
+
+* Maintenance release.
 
 = 0.4.6 =
 * Fix double “Update now”: clear update cache after upgrade and compare version from disk
 
 = 0.4.5 =
-* Remove License key field from Lite settings (licensing belongs in Pro add-on)
+
+* Maintenance release.
 
 = 0.4.4 =
-* Buy Pro links to https://shop.compath.ee/products/choir-rehearsal-pro/
+
+* Maintenance release.
 
 = 0.4.3 =
-* Lite: Buy Pro button on Settings, Plugins list, and editor toolbar
-* Documented Lite → Pro add-on install (do not replace Lite)
+
+* Maintenance release.
 
 = 0.4.2 =
 * Song list pagination (20 songs per page) for large libraries
-* Pro search spans the full library while browsing stays paginated
 * Mobile: search field spans full width above the song list
 
 = 0.4.1 =
-* Pro: search songs by title in the rehearsal library list
+
+* Maintenance release.
 
 = 0.4.0 =
 * Lite edition: up to 4 voice tracks per song, no microphone recording
-* Pro edition via separate Choir Rehearsal Pro add-on plugin
 * Edition label and upgrade link in Settings
 
 = 0.3.11 =

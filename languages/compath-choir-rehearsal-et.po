@@ -115,9 +115,6 @@ msgstr "Laulu üksikasjad"
 msgid "Returns one song with all voice tracks and audio URLs."
 msgstr "Tagastab ühe laulu kõigi hääleradade ja audio URL-idega."
 
-msgid "Microphone recording is available in Choir Rehearsal Pro."
-msgstr "Mikrofoniga salvestus on saadaval Choir Rehearsal Pro-s."
-
 msgid "Security check failed. Reload the page and try again."
 msgstr "Turvakontroll ebaõnnestus. Laadi leht uuesti ja proovi uuesti."
 
@@ -169,23 +166,11 @@ msgstr "Tooteleht: tellimine, paigaldus, hinnad, muudatused"
 msgid "Edition"
 msgstr "Väljaanne"
 
-#, php-format
-msgid ""
-"Lite: up to %d voice tracks per song; no microphone recording, song search, "
-"or editor Play preview."
-msgstr ""
-"Lite: kuni %d häälerada laulu kohta; puuduvad mikrofonisalvestus, "
-"lauluotsing ja redaktori Play-eelvaade."
+msgid "My orders.."
+msgstr "Minu tellimused.."
 
-msgid "Buy Pro"
-msgstr "Osta Pro"
-
-msgid ""
-"Unlimited voice tracks, microphone recording, song search, and Play preview "
-"in the editor."
-msgstr ""
-"Piiramatu arv hääleradasid, mikrofonisalvestus, lauluotsing ja Play-eelvaade "
-"redaktoris."
+msgid "License deactivated"
+msgstr "Litsents deaktiveeritud"
 
 msgid "Plugin version"
 msgstr "Plugina versioon"
@@ -263,18 +248,6 @@ msgid ""
 msgstr ""
 "Kasutatakse, kui Update JSON URL on tühi. Iga Lite väljalaske juures peaksid "
 "olema failid compath-choir-rehearsal.zip ja update.json."
-
-msgid "Choir Rehearsal Pro"
-msgstr "Choir Rehearsal Pro"
-
-msgid ""
-"Unlimited tracks, microphone recording, search by song title, and Play "
-"preview in the editor. Keep this Lite plugin installed — Pro is a separate "
-"add-on."
-msgstr ""
-"Piiramatu arv radu, mikrofonisalvestus, otsing pealkirja järgi ja Play-"
-"eelvaade redaktoris. Hoia see Lite plugin paigaldatuna — Pro on eraldi "
-"lisand."
 
 msgid "Check for plugin updates"
 msgstr "Kontrolli plugina uuendusi"
@@ -462,6 +435,27 @@ msgstr "Kasuta salvestust"
 msgid "Cancel"
 msgstr "Tühista"
 
+msgid "Confirm public access"
+msgstr "Kinnita avalik juurdepääs"
+
+msgid "Warning: making this song public lets anyone view the PDF score and listen without signing in. Publishing copyrighted sheet music without permission may infringe copyright. I confirm that this score is in the public domain, or that I have the rights to publish it."
+msgstr "Hoiatus: avalik laul on kõigile nähtav ilma sisselogimiseta — sh PDF-partituur. Autoriõigusega kaitstud nootide avaldamine ilma loata võib rikkuda seadust. Kinnitan, et partituur on üldkasutatav või mul on õigus seda avaldada."
+
+msgid "The song was not made public. Confirm that the score is in the public domain, or that you have the rights to publish it, before sharing without a password."
+msgstr "Laulu ei tehtud avalikuks. Enne jagamist ilma paroolita kinnita, et partituur on üldkasutatav või et sul on õigus seda avaldada."
+
+msgid "Confirm rights to this score"
+msgstr "Kinnita selle partituuri õigused"
+
+msgid "I confirm"
+msgstr "Kinnitan"
+
+msgid "I confirm that I have the rights to use this musical work for rehearsal on this site, or that the work is in the public domain."
+msgstr "Kinnitan, et mul on õigus kasutada seda muusikateost sellel saidil proovideks, või et teos on üldkasutatav (public domain)."
+
+msgid "The PDF score was not saved. Confirm that you have the rights to use this work, or that it is in the public domain, before attaching a score."
+msgstr "PDF-partituuri ei salvestatud. Enne partituuri lisamist kinnita, et sul on õigus teost kasutada või et see on üldkasutatav."
+
 msgid "Recording…"
 msgstr "Salvestamine…"
 
@@ -485,14 +479,6 @@ msgstr "Üleslaadimine ebaõnnestus. Proovi uuesti."
 
 msgid "Save the song first, then you can record voice tracks."
 msgstr "Salvesta laul esmalt, seejärel saad hääleradasid salvestada."
-
-#, php-format
-msgid ""
-"Lite edition allows up to %d voice tracks per song. Upgrade to Pro for "
-"unlimited tracks, microphone recording, and Play preview in the editor."
-msgstr ""
-"Lite võimaldab kuni %d häälerada laulu kohta. Pro avab piiramatu arvu radu, "
-"mikrofonisalvestuse ja Play-eelvaate redaktoris."
 
 msgid ""
 "Upload a PDF score. It appears below like on the public song page — swipe "
@@ -561,9 +547,6 @@ msgstr "Laulu ei leitud."
 
 msgid "You must sign in to view this song."
 msgstr "Selle laulu vaatamiseks pead sisse logima."
-
-msgid "Pro"
-msgstr "Pro"
 
 msgid "Lite"
 msgstr "Lite"
@@ -812,14 +795,6 @@ msgstr "Rollinimed %1$s, %2$s, %3$s ja %4$s jäävad teadlikult ingliskeelseks."
 
 #, php-format
 msgid ""
-"%1$s, %2$s, %3$s, and %4$s can send a wish or bug from the song list. Lite "
-"and Pro both include this."
-msgstr ""
-"%1$s, %2$s, %3$s ja %4$s saavad laulude loendist saata soovi või veateate. "
-"See on olemas nii Lites kui Pros."
-
-#, php-format
-msgid ""
 "Public songs above are open to everyone. Ask someone with the %1$s role to "
 "assign you the %2$s or %3$s role for the full rehearsal library."
 msgstr ""
@@ -913,42 +888,14 @@ msgstr "Paranda topeltpaigaldus"
 msgid "Choir Rehearsal migration"
 msgstr "Choir Rehearsal migratsioon"
 
-msgid ""
-"Multiple Compath Choir Rehearsal (Lite) folders were found. Use the "
-"migration wizard before relying on Pro or updates."
-msgstr ""
-"Leiti mitu Compath Choir Rehearsal (Lite) kausta. Kasuta migratsiooni "
-"viisardit enne Pro või uuenduste kasutamist."
-
 msgid "Missing or unreadable"
 msgstr "Puudub või loetamatu"
-
-msgid ""
-"Choir Rehearsal: duplicate Lite entries were removed from active plugins. "
-"Reload this page if Pro or features still look inactive."
-msgstr ""
-"Choir Rehearsal: topelt Lite kirjed eemaldati aktiivsete pluginate "
-"nimekirjast. Laadi leht uuesti, kui Pro või funktsioonid tunduvad endiselt "
-"mitteaktiivsed."
 
 msgid "Sorry, you are not allowed to manage plugins."
 msgstr "Sul ei ole õigust pluginaid hallata."
 
 msgid "Fix duplicate Choir Rehearsal install"
 msgstr "Paranda Choir Rehearsal topeltpaigaldus"
-
-msgid ""
-"Migration finished. Only one Lite folder should remain. You can activate Pro "
-"now if needed."
-msgstr ""
-"Migratsioon on valmis. Alles peaks jääma üks Lite kaust. Vajadusel saad nüüd "
-"Pro aktiveerida."
-
-msgid ""
-"active_plugins repaired. Reload this page (F5) so Lite and Pro load cleanly."
-msgstr ""
-"active_plugins on parandatud. Laadi leht uuesti (F5), et Lite ja Pro "
-"laadiksid puhtalt."
 
 msgid ""
 "After 0.4.39 the package folder was renamed for WordPress.org. Uploading a "
@@ -963,15 +910,6 @@ msgstr ""
 
 msgid "Only one Lite install was found on disk. No cleanup needed."
 msgstr "Kettalt leiti ainult üks Lite paigaldus. Puhastust ei ole vaja."
-
-msgid ""
-"Only one Lite folder exists on disk, but WordPress still lists more than one "
-"Lite plugin as active (or a missing path). This breaks Pro and updates. Use "
-"the repair button below, then reload wp-admin."
-msgstr ""
-"Kettale on ainult üks Lite kaust, aga WordPress peab aktiivseks rohkem kui "
-"üht Lite pluginat (või puuduvat teed). See rikub Pro ja uuendused. Kasuta "
-"allolevat parandusnuppu ja laadi wp-admin uuesti."
 
 msgid "Step 1 — Installs found"
 msgstr "1. samm — leitud paigaldused"
@@ -1170,3 +1108,155 @@ msgstr "Standard"
 
 #~ msgid "YouTube reference"
 #~ msgstr "YouTube viide"
+msgid "Compath Choir Rehearsal stores rehearsal songs on this website."
+msgstr "Compath Choir Rehearsal salvestab proovilaulud sellel veebisaidil."
+
+msgid "When a user confirms they may attach a PDF score, the plugin stores that WordPress user ID and the confirmation time in the song post meta (_choir_score_rights_confirmed_by and _choir_score_rights_confirmed_at). When a user confirms they may make a song public, it stores the same kind of record (_choir_public_rights_confirmed_by and _choir_public_rights_confirmed_at). These records show who accepted the copyright confirmation and when. Compath does not verify that the person holds those rights."
+msgstr "Kui kasutaja kinnitab, et tohib lisada PDF-partituuri, salvestab plugin selle WordPressi kasutaja ID ja kinnituse aja laulu postituse metaväljadele (_choir_score_rights_confirmed_by ja _choir_score_rights_confirmed_at). Kui kasutaja kinnitab, et tohib laulu avalikuks teha, salvestatakse samasugune kirje (_choir_public_rights_confirmed_by ja _choir_public_rights_confirmed_at). Need kirjed näitavad, kes autoriõiguse kinnituse andis ja millal. Compath ei kontrolli, kas isikul need õigused on."
+
+msgid "Uploaded PDF scores and audio tracks are stored in the site media library and linked to the song."
+msgstr "Üles laaditud PDF-partituurid ja audiorajad salvestatakse saidi meediateeki ja seotakse lauluga."
+
+msgid "Track recommendations for %s"
+msgstr "Soovitused partiile %s"
+
+msgid "@ Part"
+msgstr "@ Partii"
+
+msgid "Insert time mark"
+msgstr "Lisa ajamärk"
+
+msgid "Dictate a note"
+msgstr "Dikteeeri märge"
+
+msgid "Type @ or tap @ Part and choose a track."
+msgstr "Kirjutage @ või vajutage @ Partii ja valige lugu."
+
+msgid "Tap ⏱ to add a time mark."
+msgstr "Vajutage ⏱, et lisada ajamärk."
+
+msgid "Write the recommendation and publish — a red icon appears on the track, and everyone can read it."
+msgstr "Kirjutage soovitus ja avaldage — loo juurde ilmub punane ikoon ning kõik saavad seda lugeda."
+
+msgid "Without @, the note applies to the whole song."
+msgstr "Ilma @-märgita kehtib märge kogu laulu kohta."
+
+msgid "Example: @Tenor 1:12 enter softer, crescendo from bar 17"
+msgstr "Näide: @Tenor 1:12 sisene pehmemalt, crescendo alates takist 17"
+
+msgid "Type @ and choose a part to address advice to a track"
+msgstr "Kirjutage @ ja valige partii, et suunata nõuanne loole"
+
+msgid "Voice input stays in this field for editing. Nothing is published automatically, and audio is not stored."
+msgstr "Häälsisestus jääb sellesse välja muutmiseks. Midagi ei avaldata automaatselt ja heli ei salvestata."
+
+msgid "Publish"
+msgstr "Avalda"
+
+msgid "Track recommendations"
+msgstr "Soovitused partiile"
+
+msgid "No recommendations for this track yet."
+msgstr "Sellele loole pole veel soovitusi."
+
+msgid "Save"
+msgstr "Salvesta"
+
+msgid "Edit note"
+msgstr "Muuda märget"
+
+msgid "Delete note"
+msgstr "Kustuta märge"
+
+msgid "Delete this note?"
+msgstr "Kas kustutada see märge?"
+
+msgid "Could not save the note. Please try again."
+msgstr "Märget ei õnnestunud salvestada. Proovige uuesti."
+
+msgid "Could not delete the note. Please try again."
+msgstr "Märget ei õnnestunud kustutada. Proovige uuesti."
+
+msgid "Choose a voice part"
+msgstr "Valige häälepartii"
+
+msgid "Stop dictation"
+msgstr "Lõpeta dikteerimine"
+
+msgid "Seek to this time"
+msgstr "Kerige sellele ajale"
+
+msgid "Choir member"
+msgstr "Koori liige"
+
+msgid "Write a note before publishing."
+msgstr "Kirjutage märge enne avaldamist."
+
+msgid "This song has too many notes. Delete one before adding another."
+msgstr "Sellel laulul on liiga palju märkmeid. Kustutage üks, enne kui lisate uue."
+
+msgid "Note not found."
+msgstr "Märget ei leitud."
+
+msgid "Demo"
+msgstr "Demo"
+
+msgid "A–B loop"
+msgstr "A–B kordus"
+
+msgid "All tracks play together."
+msgstr "Kõik rajad mängivad koos."
+
+msgid "Back 5 seconds"
+msgstr "5 sekundit tagasi"
+
+msgid "Clear A–B loop"
+msgstr "Tühista A–B kordus"
+
+msgid "Could not load one or more tracks."
+msgstr "Üht või mitut rada ei õnnestunud laadida."
+
+msgid "Could not start audio. Tap Play again."
+msgstr "Heli ei käivitunud. Puuduta uuesti nuppu Esita."
+
+msgid "Forward 5 seconds"
+msgstr "5 sekundit edasi"
+
+msgid "Loading %1$d of %2$d"
+msgstr "Laadin %1$d / %2$d"
+
+msgid "Loop %1$s–%2$s"
+msgstr "Kordus %1$s–%2$s"
+
+msgid "Mute %s"
+msgstr "Vaigista %s"
+
+msgid "Reset"
+msgstr "Lähtesta"
+
+msgid "Solo %s"
+msgstr "Solo %s"
+
+msgid "Speed %s"
+msgstr "Kiirus %s"
+
+msgid "Unmute %s"
+msgstr "Tühista vaigistus %s"
+
+msgid "Unsolo %s"
+msgstr "Tühista solo %s"
+
+msgid "%1$s: installed %2$s, available %3$s."
+msgstr "%1$s: paigaldatud %2$s, saadaval %3$s."
+
+msgid "%1$s: installed %2$s. Could not check for updates."
+msgstr "%1$s: paigaldatud %2$s. Uuendusi ei õnnestunud kontrollida."
+
+msgid "Up to date."
+msgstr "Ajakohane."
+
+msgid "Update"
+msgstr "Uuenda"
+
+msgid "The optional feedback form sends the message, name, email address, and technical site information to rehearsal.compath.ee (Compath OÜ). The full license key is not sent."
+msgstr "Valikuline tagasisidevorm saadab sõnumi, nime, e-posti aadressi ja tehnilise teabe saidi kohta aadressile rehearsal.compath.ee (Compath OÜ). Täielikku litsentsivõtit ei saadeta."

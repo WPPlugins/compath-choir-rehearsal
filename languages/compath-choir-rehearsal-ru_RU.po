@@ -116,9 +116,6 @@ msgstr "Детали песни хора"
 msgid "Returns one song with all voice tracks and audio URLs."
 msgstr "Возвращает одну песню со всеми голосами и URL аудио."
 
-msgid "Microphone recording is available in Choir Rehearsal Pro."
-msgstr "Запись с микрофона доступна в Choir Rehearsal Pro."
-
 msgid "Security check failed. Reload the page and try again."
 msgstr ""
 "Проверка безопасности не пройдена. Обновите страницу и попробуйте снова."
@@ -171,23 +168,11 @@ msgstr "Страница продукта: заказ, установка, це�
 msgid "Edition"
 msgstr "Редакция"
 
-#, php-format
-msgid ""
-"Lite: up to %d voice tracks per song; no microphone recording, song search, "
-"or editor Play preview."
-msgstr ""
-"Lite: до %d голосовых дорожек на песню; без записи с микрофона, поиска песен "
-"и Play-превью в редакторе."
+msgid "My orders.."
+msgstr "Мои заказы.."
 
-msgid "Buy Pro"
-msgstr "Купить Pro"
-
-msgid ""
-"Unlimited voice tracks, microphone recording, song search, and Play preview "
-"in the editor."
-msgstr ""
-"Неограниченные голосовые дорожки, запись с микрофона, поиск песен и Play-"
-"превью в редакторе."
+msgid "License deactivated"
+msgstr "Лицензия деактивирована"
 
 msgid "Plugin version"
 msgstr "Версия плагина"
@@ -267,17 +252,6 @@ msgid ""
 msgstr ""
 "Используется, когда Update JSON URL пуст. Каждый Lite-релиз должен включать "
 "файлы compath-choir-rehearsal.zip и update.json."
-
-msgid "Choir Rehearsal Pro"
-msgstr "Choir Rehearsal Pro"
-
-msgid ""
-"Unlimited tracks, microphone recording, search by song title, and Play "
-"preview in the editor. Keep this Lite plugin installed — Pro is a separate "
-"add-on."
-msgstr ""
-"Неограниченные дорожки, запись с микрофона, поиск по названию и Play-превью "
-"в редакторе. Оставьте Lite установленным — Pro это отдельное дополнение."
 
 msgid "Check for plugin updates"
 msgstr "Проверить обновления плагина"
@@ -463,6 +437,27 @@ msgstr "Использовать запись"
 msgid "Cancel"
 msgstr "Отмена"
 
+msgid "Confirm public access"
+msgstr "Подтвердите публичный доступ"
+
+msgid "Warning: making this song public lets anyone view the PDF score and listen without signing in. Publishing copyrighted sheet music without permission may infringe copyright. I confirm that this score is in the public domain, or that I have the rights to publish it."
+msgstr "Внимание: публичная песня доступна всем без входа — включая PDF-партитуру. Публикация охраняемых авторским правом нот без разрешения может нарушать закон. Подтверждаю, что партитура является общественным достоянием либо у меня есть права её публиковать."
+
+msgid "The song was not made public. Confirm that the score is in the public domain, or that you have the rights to publish it, before sharing without a password."
+msgstr "Песня не сделана публичной. Перед открытием без пароля подтвердите, что партитура — общественное достояние, либо что у вас есть права её публиковать."
+
+msgid "Confirm rights to this score"
+msgstr "Подтвердите права на эту партитуру"
+
+msgid "I confirm"
+msgstr "Подтверждаю"
+
+msgid "I confirm that I have the rights to use this musical work for rehearsal on this site, or that the work is in the public domain."
+msgstr "Подтверждаю, что у меня есть авторские права на использование этого произведения для репетиций на этом сайте, либо произведение является общественным достоянием."
+
+msgid "The PDF score was not saved. Confirm that you have the rights to use this work, or that it is in the public domain, before attaching a score."
+msgstr "PDF-партитура не сохранена. Перед прикреплением подтвердите, что у вас есть права на использование произведения, либо что оно является общественным достоянием."
+
 msgid "Recording…"
 msgstr "Запись…"
 
@@ -486,14 +481,6 @@ msgstr "Загрузка не удалась. Попробуйте снова."
 
 msgid "Save the song first, then you can record voice tracks."
 msgstr "Сначала сохраните песню, затем можно записывать партии."
-
-#, php-format
-msgid ""
-"Lite edition allows up to %d voice tracks per song. Upgrade to Pro for "
-"unlimited tracks, microphone recording, and Play preview in the editor."
-msgstr ""
-"В Lite до %d голосовых дорожек на песню. Pro даёт неограниченные дорожки, "
-"запись с микрофона и Play-превью в редакторе."
 
 msgid ""
 "Upload a PDF score. It appears below like on the public song page — swipe "
@@ -562,9 +549,6 @@ msgstr "Песня не найдена."
 
 msgid "You must sign in to view this song."
 msgstr "Чтобы увидеть эту песню, нужно войти."
-
-msgid "Pro"
-msgstr "Pro"
 
 msgid "Lite"
 msgstr "Lite"
@@ -817,14 +801,6 @@ msgstr "Имена ролей %1$s, %2$s, %3$s и %4$s намеренно ост
 
 #, php-format
 msgid ""
-"%1$s, %2$s, %3$s, and %4$s can send a wish or bug from the song list. Lite "
-"and Pro both include this."
-msgstr ""
-"%1$s, %2$s, %3$s и %4$s могут отправить пожелание или ошибку из списка "
-"песен. Это есть и в Lite, и в Pro."
-
-#, php-format
-msgid ""
 "Public songs above are open to everyone. Ask someone with the %1$s role to "
 "assign you the %2$s or %3$s role for the full rehearsal library."
 msgstr ""
@@ -916,41 +892,14 @@ msgstr "Исправить двойную установку"
 msgid "Choir Rehearsal migration"
 msgstr "Миграция Choir Rehearsal"
 
-msgid ""
-"Multiple Compath Choir Rehearsal (Lite) folders were found. Use the "
-"migration wizard before relying on Pro or updates."
-msgstr ""
-"Найдено несколько папок Compath Choir Rehearsal (Lite). Используйте мастер "
-"миграции перед работой с Pro или обновлениями."
-
 msgid "Missing or unreadable"
 msgstr "Отсутствует или нечитаем"
-
-msgid ""
-"Choir Rehearsal: duplicate Lite entries were removed from active plugins. "
-"Reload this page if Pro or features still look inactive."
-msgstr ""
-"Choir Rehearsal: дублирующие записи Lite удалены из активных плагинов. "
-"Обновите страницу, если Pro или функции всё ещё неактивны."
 
 msgid "Sorry, you are not allowed to manage plugins."
 msgstr "У вас нет прав на управление плагинами."
 
 msgid "Fix duplicate Choir Rehearsal install"
 msgstr "Исправить двойную установку Choir Rehearsal"
-
-msgid ""
-"Migration finished. Only one Lite folder should remain. You can activate Pro "
-"now if needed."
-msgstr ""
-"Миграция завершена. Должна остаться одна папка Lite. При необходимости "
-"активируйте Pro."
-
-msgid ""
-"active_plugins repaired. Reload this page (F5) so Lite and Pro load cleanly."
-msgstr ""
-"active_plugins исправлен. Обновите страницу (F5), чтобы Lite и Pro "
-"загрузились корректно."
 
 msgid ""
 "After 0.4.39 the package folder was renamed for WordPress.org. Uploading a "
@@ -964,15 +913,6 @@ msgstr ""
 
 msgid "Only one Lite install was found on disk. No cleanup needed."
 msgstr "На диске найдена только одна установка Lite. Очистка не нужна."
-
-msgid ""
-"Only one Lite folder exists on disk, but WordPress still lists more than one "
-"Lite plugin as active (or a missing path). This breaks Pro and updates. Use "
-"the repair button below, then reload wp-admin."
-msgstr ""
-"На диске одна папка Lite, но WordPress считает активными несколько записей "
-"Lite (или путь отсутствует). Это ломает Pro и обновления. Нажмите кнопку "
-"исправления ниже и обновите wp-admin."
 
 msgid "Step 1 — Installs found"
 msgstr "Шаг 1 — найденные установки"
@@ -1174,3 +1114,155 @@ msgstr "Стандарт"
 
 #~ msgid "YouTube reference"
 #~ msgstr "Референс YouTube"
+msgid "Compath Choir Rehearsal stores rehearsal songs on this website."
+msgstr "Compath Choir Rehearsal хранит репетиционные песни на этом сайте."
+
+msgid "When a user confirms they may attach a PDF score, the plugin stores that WordPress user ID and the confirmation time in the song post meta (_choir_score_rights_confirmed_by and _choir_score_rights_confirmed_at). When a user confirms they may make a song public, it stores the same kind of record (_choir_public_rights_confirmed_by and _choir_public_rights_confirmed_at). These records show who accepted the copyright confirmation and when. Compath does not verify that the person holds those rights."
+msgstr "Когда пользователь подтверждает, что может прикрепить PDF-партитуру, плагин сохраняет идентификатор этого пользователя WordPress и время подтверждения в метаданных песни (_choir_score_rights_confirmed_by и _choir_score_rights_confirmed_at). Когда пользователь подтверждает, что может сделать песню публичной, сохраняется такая же запись (_choir_public_rights_confirmed_by и _choir_public_rights_confirmed_at). Эти записи показывают, кто принял подтверждение авторских прав и когда. Compath не проверяет, есть ли у этого человека такие права."
+
+msgid "Uploaded PDF scores and audio tracks are stored in the site media library and linked to the song."
+msgstr "Загруженные PDF-партитуры и аудиодорожки хранятся в медиатеке сайта и привязаны к песне."
+
+msgid "Track recommendations for %s"
+msgstr "Рекомендации к партии %s"
+
+msgid "@ Part"
+msgstr "@ Партия"
+
+msgid "Insert time mark"
+msgstr "Добавить метку времени"
+
+msgid "Dictate a note"
+msgstr "Надиктовать заметку"
+
+msgid "Type @ or tap @ Part and choose a track."
+msgstr "Напишите @ или нажмите @ Партия и выберите дорожку."
+
+msgid "Tap ⏱ to add a time mark."
+msgstr "Нажмите ⏱, чтобы добавить метку времени."
+
+msgid "Write the recommendation and publish — a red icon appears on the track, and everyone can read it."
+msgstr "Напишите рекомендацию и опубликуйте — у дорожки появится красная иконка, читать могут все."
+
+msgid "Without @, the note applies to the whole song."
+msgstr "Без @ заметка относится ко всей песне."
+
+msgid "Example: @Tenor 1:12 enter softer, crescendo from bar 17"
+msgstr "Пример: @Тенор 1:12 вступаем тише, crescendo с 17-го такта"
+
+msgid "Type @ and choose a part to address advice to a track"
+msgstr "Напишите @ и выберите партию, чтобы адресовать совет треку"
+
+msgid "Voice input stays in this field for editing. Nothing is published automatically, and audio is not stored."
+msgstr "Голосовой ввод остаётся в этом поле для правки. Ничего не публикуется автоматически, аудио не сохраняется."
+
+msgid "Publish"
+msgstr "Опубликовать"
+
+msgid "Track recommendations"
+msgstr "Рекомендации к партии"
+
+msgid "No recommendations for this track yet."
+msgstr "Для этой дорожки пока нет рекомендаций."
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Edit note"
+msgstr "Изменить заметку"
+
+msgid "Delete note"
+msgstr "Удалить заметку"
+
+msgid "Delete this note?"
+msgstr "Удалить эту заметку?"
+
+msgid "Could not save the note. Please try again."
+msgstr "Не удалось сохранить заметку. Попробуйте ещё раз."
+
+msgid "Could not delete the note. Please try again."
+msgstr "Не удалось удалить заметку. Попробуйте ещё раз."
+
+msgid "Choose a voice part"
+msgstr "Выберите партию"
+
+msgid "Stop dictation"
+msgstr "Остановить диктовку"
+
+msgid "Seek to this time"
+msgstr "Перемотать на это время"
+
+msgid "Choir member"
+msgstr "Участник хора"
+
+msgid "Write a note before publishing."
+msgstr "Напишите заметку перед публикацией."
+
+msgid "This song has too many notes. Delete one before adding another."
+msgstr "У этой песни слишком много заметок. Удалите одну, прежде чем добавлять новую."
+
+msgid "Note not found."
+msgstr "Заметка не найдена."
+
+msgid "Demo"
+msgstr "Demo"
+
+msgid "A–B loop"
+msgstr "Повтор A–B"
+
+msgid "All tracks play together."
+msgstr "Все дорожки играют синхронно."
+
+msgid "Back 5 seconds"
+msgstr "Назад на 5 секунд"
+
+msgid "Clear A–B loop"
+msgstr "Сбросить повтор A–B"
+
+msgid "Could not load one or more tracks."
+msgstr "Не удалось загрузить одну или несколько дорожек."
+
+msgid "Could not start audio. Tap Play again."
+msgstr "Не удалось запустить звук. Нажмите «Воспроизвести» ещё раз."
+
+msgid "Forward 5 seconds"
+msgstr "Вперёд на 5 секунд"
+
+msgid "Loading %1$d of %2$d"
+msgstr "Загрузка %1$d из %2$d"
+
+msgid "Loop %1$s–%2$s"
+msgstr "Повтор %1$s–%2$s"
+
+msgid "Mute %s"
+msgstr "Без звука %s"
+
+msgid "Reset"
+msgstr "Сбросить"
+
+msgid "Solo %s"
+msgstr "Соло %s"
+
+msgid "Speed %s"
+msgstr "Скорость %s"
+
+msgid "Unmute %s"
+msgstr "Включить звук %s"
+
+msgid "Unsolo %s"
+msgstr "Снять соло %s"
+
+msgid "%1$s: installed %2$s, available %3$s."
+msgstr "%1$s: установлена %2$s, доступна %3$s."
+
+msgid "%1$s: installed %2$s. Could not check for updates."
+msgstr "%1$s: установлена %2$s. Не удалось проверить обновления."
+
+msgid "Up to date."
+msgstr "Актуально."
+
+msgid "Update"
+msgstr "Обновить"
+
+msgid "The optional feedback form sends the message, name, email address, and technical site information to rehearsal.compath.ee (Compath OÜ). The full license key is not sent."
+msgstr "Необязательная форма обратной связи отправляет сообщение, имя, адрес электронной почты и технические сведения о сайте на rehearsal.compath.ee (Compath OÜ). Полный лицензионный ключ не отправляется."

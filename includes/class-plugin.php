@@ -13,6 +13,7 @@ require_once CHOIR_REHEARSAL_PATH . 'includes/class-distribution.php';
 require_once CHOIR_REHEARSAL_PATH . 'includes/class-edition.php';
 require_once CHOIR_REHEARSAL_PATH . 'includes/class-roles.php';
 require_once CHOIR_REHEARSAL_PATH . 'includes/class-post-types.php';
+require_once CHOIR_REHEARSAL_PATH . 'includes/class-score-rights.php';
 require_once CHOIR_REHEARSAL_PATH . 'includes/class-slugs.php';
 require_once CHOIR_REHEARSAL_PATH . 'includes/class-voice-types.php';
 require_once CHOIR_REHEARSAL_PATH . 'includes/class-pages.php';
@@ -20,7 +21,19 @@ require_once CHOIR_REHEARSAL_PATH . 'includes/class-access.php';
 require_once CHOIR_REHEARSAL_PATH . 'includes/class-admin.php';
 require_once CHOIR_REHEARSAL_PATH . 'includes/class-demo-data.php';
 require_once CHOIR_REHEARSAL_PATH . 'includes/class-recording.php';
+// Song notes ship with GitHub Lite (gated) and Demo. The WordPress.org zip omits these files.
+$choir_rehearsal_notes_format = CHOIR_REHEARSAL_PATH . 'includes/class-song-notes-format.php';
+$choir_rehearsal_notes        = CHOIR_REHEARSAL_PATH . 'includes/class-song-notes.php';
+if ( is_readable( $choir_rehearsal_notes_format ) && is_readable( $choir_rehearsal_notes ) ) {
+	require_once $choir_rehearsal_notes_format;
+	require_once $choir_rehearsal_notes;
+}
 require_once CHOIR_REHEARSAL_PATH . 'includes/class-frontend.php';
+// WordPress.org builds delete this file so they do not ship a gated mixer.
+$choir_rehearsal_mixer = CHOIR_REHEARSAL_PATH . 'includes/class-mixer.php';
+if ( is_readable( $choir_rehearsal_mixer ) ) {
+	require_once $choir_rehearsal_mixer;
+}
 require_once CHOIR_REHEARSAL_PATH . 'includes/class-feedback.php';
 require_once CHOIR_REHEARSAL_PATH . 'includes/class-rest.php';
 require_once CHOIR_REHEARSAL_PATH . 'includes/class-abilities.php';
@@ -48,6 +61,7 @@ final class Choir_Rehearsal_Plugin {
 		register_deactivation_hook( CHOIR_REHEARSAL_FILE, array( $this, 'deactivate' ) );
 
 		add_action( 'plugins_loaded', array( $this, 'load_textdomain' ) );
+		add_action( 'admin_init', array( $this, 'register_privacy_policy' ) );
 		add_action( 'init', array( $this, 'maybe_upgrade' ), 20 );
 		add_action( 'init', array( $this, 'init' ), 5 );
 		Choir_Rehearsal_Install_Replace::register();
@@ -60,6 +74,29 @@ final class Choir_Rehearsal_Plugin {
 		// Translations load automatically (WP 4.6+ / Domain Path). Avoid load_plugin_textdomain() for Plugin Check.
 	}
 
+	/**
+	 * Suggested privacy policy copy for Settings → Privacy.
+	 */
+	public function register_privacy_policy(): void {
+		if ( ! function_exists( 'wp_add_privacy_policy_content' ) ) {
+			return;
+		}
+
+		$content  = '<p>' . esc_html__( 'Compath Choir Rehearsal stores rehearsal songs on this website.', 'compath-choir-rehearsal' ) . '</p>';
+		$content .= '<p>' . esc_html__( 'When a user confirms they may attach a PDF score, the plugin stores that WordPress user ID and the confirmation time in the song post meta (_choir_score_rights_confirmed_by and _choir_score_rights_confirmed_at). When a user confirms they may make a song public, it stores the same kind of record (_choir_public_rights_confirmed_by and _choir_public_rights_confirmed_at). These records show who accepted the copyright confirmation and when. Compath does not verify that the person holds those rights.', 'compath-choir-rehearsal' ) . '</p>';
+		$content .= '<p>' . esc_html__( 'Uploaded PDF scores and audio tracks are stored in the site media library and linked to the song.', 'compath-choir-rehearsal' ) . '</p>';
+		$feedback = __( 'The optional feedback form sends the message, name, email address, and technical site information to rehearsal.compath.ee (Compath OÜ). The full license key is not sent.', 'compath-choir-rehearsal' );
+		if ( class_exists( 'Choir_Rehearsal_Updater', false ) ) {
+			$feedback .= ' ' . Choir_Rehearsal_Updater::privacy_license_sentence();
+		}
+		$content .= '<p>' . esc_html( $feedback ) . '</p>';
+
+		wp_add_privacy_policy_content(
+			'Compath Choir Rehearsal',
+			wp_kses_post( $content )
+		);
+	}
+
 	public function init(): void {
 		Choir_Rehearsal_Roles::register();
 		Choir_Rehearsal_Post_Types::register();
@@ -70,6 +107,9 @@ final class Choir_Rehearsal_Plugin {
 		Choir_Rehearsal_Admin::register();
 		Choir_Rehearsal_Demo_Data::register();
 		Choir_Rehearsal_Recording::register();
+		if ( class_exists( 'Choir_Rehearsal_Song_Notes', false ) ) {
+			Choir_Rehearsal_Song_Notes::register();
+		}
 		Choir_Rehearsal_Frontend::register();
 		Choir_Rehearsal_Feedback::register();
 		Choir_Rehearsal_REST::register();

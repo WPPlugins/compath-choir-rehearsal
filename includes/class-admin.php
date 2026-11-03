@@ -23,6 +23,7 @@ final class Choir_Rehearsal_Admin {
 		add_action( 'save_post_' . Choir_Rehearsal_Post_Types::SONG, array( self::class, 'save_song' ), 10, 2 );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'enqueue_assets' ) );
 		add_action( 'admin_footer', array( self::class, 'render_song_editor_player' ) );
+		add_action( 'admin_notices', array( self::class, 'maybe_score_rights_notice' ) );
 		add_action( 'admin_menu', array( self::class, 'register_settings_page' ) );
 		add_action( 'admin_init', array( self::class, 'register_settings' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( CHOIR_REHEARSAL_FILE ), array( self::class, 'plugin_action_links' ) );
@@ -39,6 +40,32 @@ final class Choir_Rehearsal_Admin {
 			'choir-rehearsal-settings',
 			array( self::class, 'render_settings_page' )
 		);
+	}
+
+	public static function maybe_score_rights_notice(): void {
+		$user_id = get_current_user_id();
+		$score_key  = 'choir_rehearsal_score_rights_' . $user_id;
+		$public_key = 'choir_rehearsal_public_rights_' . $user_id;
+
+		if ( get_transient( $score_key ) ) {
+			delete_transient( $score_key );
+			echo '<div class="notice notice-error is-dismissible"><p>';
+			esc_html_e(
+				'The PDF score was not saved. Confirm that you have the rights to use this work, or that it is in the public domain, before attaching a score.',
+				'compath-choir-rehearsal'
+			);
+			echo '</p></div>';
+		}
+
+		if ( get_transient( $public_key ) ) {
+			delete_transient( $public_key );
+			echo '<div class="notice notice-error is-dismissible"><p>';
+			esc_html_e(
+				'The song was not made public. Confirm that the score is in the public domain, or that you have the rights to publish it, before sharing without a password.',
+				'compath-choir-rehearsal'
+			);
+			echo '</p></div>';
+		}
 	}
 
 	public static function register_settings(): void {
@@ -87,18 +114,20 @@ final class Choir_Rehearsal_Admin {
 							</a>
 						</td>
 					</tr>
-					<?php if ( Choir_Rehearsal_Edition::shows_commercial_upgrade() || Choir_Rehearsal_Edition::is_pro() ) : ?>
+					<?php if ( Choir_Rehearsal_Edition::shows_commercial_upgrade() || Choir_Rehearsal_Edition::is_pro() || Choir_Rehearsal_Edition::is_demo() ) : ?>
 					<tr>
 						<th scope="row"><?php esc_html_e( 'Edition', 'compath-choir-rehearsal' ); ?></th>
 						<td>
 							<code><?php echo esc_html( Choir_Rehearsal_Edition::edition_label() ); ?></code>
-							<?php if ( Choir_Rehearsal_Edition::shows_commercial_upgrade() ) : ?>
+							<?php if ( Choir_Rehearsal_Edition::is_demo() ) : ?>
+								<p class="description"><?php esc_html_e( 'Demo: song notes are available without a license. Microphone recording, song search, and editor Play preview stay off until Pro is licensed.', 'compath-choir-rehearsal' ); ?></p>
+							<?php elseif ( Choir_Rehearsal_Edition::shows_commercial_upgrade() ) : ?>
 								<p class="description">
 									<?php
 									echo esc_html(
 										sprintf(
 											/* translators: %d: maximum track count */
-											__( 'Lite: up to %d voice tracks per song; no microphone recording, song search, or editor Play preview.', 'compath-choir-rehearsal' ),
+											__( 'Lite: up to %d voice tracks per song; no microphone recording, song search, editor Play preview, or song notes.', 'compath-choir-rehearsal' ),
 											(int) Choir_Rehearsal_Edition::LITE_MAX_TRACKS
 										)
 									);
@@ -110,7 +139,7 @@ final class Choir_Rehearsal_Admin {
 									</a>
 								</p>
 							<?php else : ?>
-								<p class="description"><?php esc_html_e( 'Unlimited voice tracks, microphone recording, song search, and Play preview in the editor.', 'compath-choir-rehearsal' ); ?></p>
+								<p class="description"><?php esc_html_e( 'Unlimited voice tracks, microphone recording, song search, Play preview in the editor, and song notes.', 'compath-choir-rehearsal' ); ?></p>
 							<?php endif; ?>
 						</td>
 					</tr>
@@ -139,6 +168,23 @@ final class Choir_Rehearsal_Admin {
 								$last_check = Choir_Rehearsal_Updater::get_last_check_result();
 								if ( ! empty( $last_check['time'] ) && ! empty( $last_check['status'] ) ) :
 									$when = wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) $last_check['time'] );
+									$last_plugins = isset( $last_check['plugins'] ) && is_array( $last_check['plugins'] ) ? $last_check['plugins'] : array();
+									if ( array() !== $last_plugins ) :
+										?>
+										<p class="description">
+											<?php
+											echo esc_html(
+												sprintf(
+													/* translators: %s: datetime */
+													__( 'Last check: %s', 'compath-choir-rehearsal' ),
+													$when
+												)
+											);
+											?>
+										</p>
+										<p class="description"><?php Choir_Rehearsal_Updater::echo_plugin_check_lines( $last_plugins ); ?></p>
+										<?php
+									else :
 									$remote_version = isset( $last_check['remote_version'] ) ? (string) $last_check['remote_version'] : '';
 									if ( 'available' === $last_check['status'] && '' !== $remote_version ) {
 										$last_summary = sprintf(
@@ -168,6 +214,7 @@ final class Choir_Rehearsal_Admin {
 									}
 									?>
 									<p class="description"><?php echo esc_html( $last_summary ); ?></p>
+									<?php endif; ?>
 								<?php endif; ?>
 							<?php endif; ?>
 						</td>
@@ -250,12 +297,11 @@ final class Choir_Rehearsal_Admin {
 				</div>
 			<?php endif; ?>
 			<p>
-				<?php if ( Choir_Rehearsal_Distribution::uses_github_updater() ) : ?>
-					<a class="button button-secondary" href="<?php echo esc_url( Choir_Rehearsal_Updater::get_check_updates_url() ); ?>">
-						<?php esc_html_e( 'Check for plugin updates', 'compath-choir-rehearsal' ); ?>
-					</a>
-					<span class="description" style="margin-left:0.5em;"><?php esc_html_e( 'Contacts GitHub Releases and shows the result on this page.', 'compath-choir-rehearsal' ); ?></span>
-				<?php endif; ?>
+				<?php
+				if ( class_exists( 'Choir_Rehearsal_Updater', false ) ) {
+					Choir_Rehearsal_Updater::render_settings_button();
+				}
+				?>
 				<a class="button button-secondary" href="<?php echo esc_url( Choir_Rehearsal_Pages::get_flush_rewrites_url() ); ?>">
 					<?php esc_html_e( 'Refresh permalinks', 'compath-choir-rehearsal' ); ?>
 				</a>
@@ -280,6 +326,23 @@ final class Choir_Rehearsal_Admin {
 			<?php endif; ?>
 		</div>
 		<?php
+	}
+
+	/**
+	 * Shop customer dashboard link for the Pro License screen.
+	 */
+	public static function render_my_orders_button(): void {
+		echo '<p><a class="button button-secondary" href="' . esc_url( 'https://shop.compath.ee/customer-dashboard/' ) . '" target="_blank" rel="noopener noreferrer">';
+		esc_html_e( 'My orders..', 'compath-choir-rehearsal' );
+		echo '</a></p>';
+	}
+
+	public static function deactivate_license_confirm_text(): string {
+		return __( 'Deactivate the Pro license on this site? Pro features will be disabled and the activation slot freed.', 'compath-choir-rehearsal' );
+	}
+
+	public static function license_deactivated_notice(): string {
+		return __( 'License deactivated', 'compath-choir-rehearsal' );
 	}
 
 	/**
@@ -426,6 +489,7 @@ final class Choir_Rehearsal_Admin {
 		<div class="choir-song-visibility">
 			<?php wp_nonce_field( 'choir_rehearsal_save_visibility', 'choir_rehearsal_visibility_nonce' ); ?>
 			<input type="hidden" name="choir_is_public" id="choir-is-public" value="<?php echo $is_public ? '1' : '0'; ?>" />
+			<input type="hidden" name="choir_public_rights_confirmed" id="choir-public-rights-confirmed" value="0" />
 			<button
 				type="button"
 				id="choir-toggle-public"
@@ -449,6 +513,21 @@ final class Choir_Rehearsal_Admin {
 				);
 				?>
 			</span>
+			<div id="choir-public-rights-modal" class="choir-score-rights-modal choir-public-rights-modal" hidden>
+				<div class="choir-score-rights-modal__backdrop" data-choir-public-rights-dismiss="1"></div>
+				<div class="choir-score-rights-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="choir-public-rights-title">
+					<h3 id="choir-public-rights-title" class="choir-score-rights-modal__title">
+						<?php esc_html_e( 'Confirm public access', 'compath-choir-rehearsal' ); ?>
+					</h3>
+					<p class="choir-score-rights-modal__body">
+						<?php esc_html_e( 'Warning: making this song public lets anyone view the PDF score and listen without signing in. Publishing copyrighted sheet music without permission may infringe copyright. I confirm that this score is in the public domain, or that I have the rights to publish it.', 'compath-choir-rehearsal' ); ?>
+					</p>
+					<div class="choir-score-rights-modal__actions">
+						<button type="button" class="button" id="choir-public-rights-cancel"><?php esc_html_e( 'Cancel', 'compath-choir-rehearsal' ); ?></button>
+						<button type="button" class="button button-primary" id="choir-public-rights-confirm"><?php esc_html_e( 'I confirm', 'compath-choir-rehearsal' ); ?></button>
+					</div>
+				</div>
+			</div>
 		</div>
 		<?php
 	}
@@ -549,6 +628,20 @@ final class Choir_Rehearsal_Admin {
 			CHOIR_REHEARSAL_VERSION,
 			true
 		);
+		$mixer_launch = CHOIR_REHEARSAL_PATH . 'admin/js/mixer-launch.js';
+		if ( is_readable( $mixer_launch ) ) {
+			wp_enqueue_script(
+				'choir-rehearsal-mixer-launch',
+				CHOIR_REHEARSAL_URL . 'admin/js/mixer-launch.js',
+				array(),
+				CHOIR_REHEARSAL_VERSION,
+				true
+			);
+		}
+		$editor_song_id = (int) get_the_ID();
+		if ( class_exists( 'Choir_Rehearsal_Mixer', false ) && Choir_Rehearsal_Edition::can_use_mixer() && $editor_song_id > 0 && Choir_Rehearsal_Mixer::song_has_mixable_audio( $editor_song_id ) ) {
+			Choir_Rehearsal_Mixer::enqueue_scripts();
+		}
 		if ( Choir_Rehearsal_Edition::can_play_in_editor() ) {
 			wp_enqueue_script(
 				'choir-rehearsal-player',
@@ -641,6 +734,10 @@ final class Choir_Rehearsal_Admin {
 				'usePdf'         => __( 'Use this PDF', 'compath-choir-rehearsal' ),
 				'noPdf'          => __( 'No PDF selected', 'compath-choir-rehearsal' ),
 				'removePdf'      => __( 'Remove PDF', 'compath-choir-rehearsal' ),
+				'rightsTitle'    => __( 'Confirm rights to this score', 'compath-choir-rehearsal' ),
+				'rightsBody'     => __( 'I confirm that I have the rights to use this musical work for rehearsal on this site, or that the work is in the public domain.', 'compath-choir-rehearsal' ),
+				'rightsConfirm'  => __( 'I confirm', 'compath-choir-rehearsal' ),
+				'rightsCancel'   => __( 'Cancel', 'compath-choir-rehearsal' ),
 				'sheetMusic'     => __( 'Sheet music', 'compath-choir-rehearsal' ),
 				'prevPage'       => __( 'Previous', 'compath-choir-rehearsal' ),
 				'nextPage'       => __( 'Next', 'compath-choir-rehearsal' ),
@@ -665,6 +762,10 @@ final class Choir_Rehearsal_Admin {
 				'makePrivate'    => __( 'Make private', 'compath-choir-rehearsal' ),
 				'publicHint'     => __( 'Anyone can view and listen without signing in.', 'compath-choir-rehearsal' ),
 				'privateHint'    => __( 'Only signed-in users can access this song (when login is required).', 'compath-choir-rehearsal' ),
+				'publicRightsTitle'   => __( 'Confirm public access', 'compath-choir-rehearsal' ),
+				'publicRightsBody'    => __( 'Warning: making this song public lets anyone view the PDF score and listen without signing in. Publishing copyrighted sheet music without permission may infringe copyright. I confirm that this score is in the public domain, or that I have the rights to publish it.', 'compath-choir-rehearsal' ),
+				'publicRightsConfirm' => __( 'I confirm', 'compath-choir-rehearsal' ),
+				'publicRightsCancel'  => __( 'Cancel', 'compath-choir-rehearsal' ),
 		);
 
 		if ( Choir_Rehearsal_Edition::shows_commercial_upgrade() ) {
@@ -713,11 +814,27 @@ final class Choir_Rehearsal_Admin {
 			</p>
 			<input type="hidden" id="choir-score-pdf-id" name="choir_score_pdf_id" value="<?php echo esc_attr( (string) $pdf_id ); ?>" />
 			<input type="hidden" id="choir-score-pdf-url" value="<?php echo esc_url( $pdf_url ); ?>" />
+			<input type="hidden" id="choir-score-rights-confirmed" name="choir_score_rights_confirmed" value="0" />
 			<div class="choir-score-toolbar">
 				<span id="choir-score-pdf-name" class="choir-score-pdf-name"><?php echo esc_html( $filename ?: __( 'No PDF selected', 'compath-choir-rehearsal' ) ); ?></span>
 				<div class="choir-score-toolbar__actions">
 					<button type="button" class="button" id="choir-select-pdf"><?php esc_html_e( 'Upload / Select PDF', 'compath-choir-rehearsal' ); ?></button>
 					<button type="button" class="button-link-delete" id="choir-remove-pdf"><?php esc_html_e( 'Remove PDF', 'compath-choir-rehearsal' ); ?></button>
+				</div>
+			</div>
+			<div id="choir-score-rights-modal" class="choir-score-rights-modal" hidden>
+				<div class="choir-score-rights-modal__backdrop" data-choir-rights-dismiss="1"></div>
+				<div class="choir-score-rights-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="choir-score-rights-title">
+					<h3 id="choir-score-rights-title" class="choir-score-rights-modal__title">
+						<?php esc_html_e( 'Confirm rights to this score', 'compath-choir-rehearsal' ); ?>
+					</h3>
+					<p class="choir-score-rights-modal__body">
+						<?php esc_html_e( 'I confirm that I have the rights to use this musical work for rehearsal on this site, or that the work is in the public domain.', 'compath-choir-rehearsal' ); ?>
+					</p>
+					<div class="choir-score-rights-modal__actions">
+						<button type="button" class="button" id="choir-score-rights-cancel"><?php esc_html_e( 'Cancel', 'compath-choir-rehearsal' ); ?></button>
+						<button type="button" class="button button-primary" id="choir-score-rights-confirm"><?php esc_html_e( 'I confirm', 'compath-choir-rehearsal' ); ?></button>
+					</div>
 				</div>
 			</div>
 			<div
@@ -754,6 +871,11 @@ final class Choir_Rehearsal_Admin {
 		$voices = Choir_Rehearsal_Voice_Types::choices();
 		?>
 		<div class="choir-tracks-wrap choir-song-card-section">
+			<?php
+			if ( class_exists( 'Choir_Rehearsal_Mixer', false ) ) {
+				Choir_Rehearsal_Mixer::render_launch( Choir_Rehearsal_Mixer::mixable_audio_tracks( $tracks ) );
+			}
+			?>
 			<p class="description">
 				<?php
 				if ( Choir_Rehearsal_Edition::can_record() ) {
@@ -792,6 +914,11 @@ final class Choir_Rehearsal_Admin {
 				<?php endif; ?>
 			</ul>
 			<p><button type="button" class="button" id="choir-add-track"><?php esc_html_e( 'Add track', 'compath-choir-rehearsal' ); ?></button></p>
+			<?php
+			if ( class_exists( 'Choir_Rehearsal_Mixer', false ) ) {
+				Choir_Rehearsal_Mixer::render( Choir_Rehearsal_Mixer::mixable_audio_tracks( $tracks ) );
+			}
+			?>
 		</div>
 		<?php
 	}
@@ -840,11 +967,18 @@ final class Choir_Rehearsal_Admin {
 			<input type="hidden" name="choir_tracks[<?php echo esc_attr( (string) $index ); ?>][id]" value="<?php echo esc_attr( (string) $track_id ); ?>" />
 			<input type="hidden" class="choir-audio-id" name="choir_tracks[<?php echo esc_attr( (string) $index ); ?>][audio_id]" value="<?php echo esc_attr( (string) $audio_id ); ?>" />
 			<div class="choir-track-item__main">
-				<select class="choir-voice-select choir-track-voice" name="choir_tracks[<?php echo esc_attr( (string) $index ); ?>][voice]" aria-label="<?php esc_attr_e( 'Voice', 'compath-choir-rehearsal' ); ?>">
-					<?php foreach ( $voices as $slug => $label ) : ?>
-						<option value="<?php echo esc_attr( $slug ); ?>" <?php selected( $voice_slug, $slug ); ?>><?php echo esc_html( $label ); ?></option>
-					<?php endforeach; ?>
-				</select>
+				<div class="choir-track-name">
+					<select class="choir-voice-select choir-track-voice" name="choir_tracks[<?php echo esc_attr( (string) $index ); ?>][voice]" aria-label="<?php esc_attr_e( 'Voice', 'compath-choir-rehearsal' ); ?>">
+						<?php foreach ( $voices as $slug => $label ) : ?>
+							<option value="<?php echo esc_attr( $slug ); ?>" <?php selected( $voice_slug, $slug ); ?>><?php echo esc_html( $label ); ?></option>
+						<?php endforeach; ?>
+					</select>
+					<?php
+					if ( $track_id > 0 && class_exists( 'Choir_Rehearsal_Song_Notes', false ) ) {
+						Choir_Rehearsal_Song_Notes::render_track_button( (int) get_the_ID(), $track_id, (string) $voice_label );
+					}
+					?>
+				</div>
 				<div class="choir-track-source" role="group" aria-label="<?php esc_attr_e( 'Track source', 'compath-choir-rehearsal' ); ?>">
 					<label class="choir-track-source__option">
 						<input
@@ -1005,21 +1139,53 @@ final class Choir_Rehearsal_Admin {
 		}
 
 		if ( isset( $_POST['choir_rehearsal_visibility_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['choir_rehearsal_visibility_nonce'] ) ), 'choir_rehearsal_save_visibility' ) ) {
-			$is_public = isset( $_POST['choir_is_public'] ) && '1' === sanitize_text_field( wp_unslash( (string) $_POST['choir_is_public'] ) );
-			Choir_Rehearsal_Post_Types::set_public( $post_id, $is_public );
+			$want_public = isset( $_POST['choir_is_public'] ) && '1' === sanitize_text_field( wp_unslash( (string) $_POST['choir_is_public'] ) );
+			$was_public  = Choir_Rehearsal_Post_Types::is_public( $post_id );
+			$rights_ok   = isset( $_POST['choir_public_rights_confirmed'] )
+				&& '1' === sanitize_text_field( wp_unslash( (string) $_POST['choir_public_rights_confirmed'] ) );
+			if ( Choir_Rehearsal_Score_Rights::may_publish_public( $was_public, $want_public, $rights_ok ) ) {
+				Choir_Rehearsal_Post_Types::set_public( $post_id, $want_public );
+				if ( $want_public && ! $was_public ) {
+					update_post_meta( $post_id, '_choir_public_rights_confirmed_at', time() );
+					update_post_meta( $post_id, '_choir_public_rights_confirmed_by', get_current_user_id() );
+				}
+				if ( ! $want_public ) {
+					delete_post_meta( $post_id, '_choir_public_rights_confirmed_at' );
+					delete_post_meta( $post_id, '_choir_public_rights_confirmed_by' );
+				}
+			} else {
+				set_transient( 'choir_rehearsal_public_rights_' . get_current_user_id(), 1, 60 );
+			}
 		}
 
 		if ( isset( $_POST['choir_rehearsal_score_nonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['choir_rehearsal_score_nonce'] ) ), 'choir_rehearsal_save_score' ) ) {
 			// Only touch PDF meta when the metabox field is present in this request.
 			if ( isset( $_POST['choir_score_pdf_id'] ) ) {
-				$pdf_id = absint( wp_unslash( $_POST['choir_score_pdf_id'] ) );
+				$pdf_id         = absint( wp_unslash( $_POST['choir_score_pdf_id'] ) );
+				$existing_pdf   = Choir_Rehearsal_Post_Types::get_score_pdf_id( $post_id );
+				$rights_ok      = isset( $_POST['choir_score_rights_confirmed'] )
+					&& '1' === sanitize_text_field( wp_unslash( (string) $_POST['choir_score_rights_confirmed'] ) );
 				if ( $pdf_id > 0 ) {
 					if ( 'application/pdf' === get_post_mime_type( $pdf_id ) ) {
-						update_post_meta( $post_id, '_choir_score_pdf_id', $pdf_id );
+						if ( Choir_Rehearsal_Score_Rights::may_attach_pdf( $existing_pdf, $pdf_id, $rights_ok ) ) {
+							update_post_meta( $post_id, '_choir_score_pdf_id', $pdf_id );
+							if ( $pdf_id !== $existing_pdf ) {
+								update_post_meta( $post_id, '_choir_score_rights_confirmed_at', time() );
+								update_post_meta( $post_id, '_choir_score_rights_confirmed_by', get_current_user_id() );
+							}
+						} else {
+							set_transient(
+								'choir_rehearsal_score_rights_' . get_current_user_id(),
+								1,
+								60
+							);
+						}
 					}
 					// Invalid mime: keep any existing score rather than deleting it.
 				} else {
 					delete_post_meta( $post_id, '_choir_score_pdf_id' );
+					delete_post_meta( $post_id, '_choir_score_rights_confirmed_at' );
+					delete_post_meta( $post_id, '_choir_score_rights_confirmed_by' );
 				}
 			}
 		}

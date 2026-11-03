@@ -1272,3 +1272,24 @@ msgstr "Uuenda"
 
 msgid "The optional feedback form sends the message, name, email address, and technical site information to rehearsal.compath.ee (Compath OÜ). The full license key is not sent."
 msgstr "Valikuline tagasisidevorm saadab sõnumi, nime, e-posti aadressi ja tehnilise teabe saidi kohta aadressile rehearsal.compath.ee (Compath OÜ). Täielikku litsentsivõtit ei saadeta."
+
+msgid "Dictation language"
+msgstr "Diktsioonikeel"
+
+msgid "English"
+msgstr "Inglise keel"
+
+msgid "Estonian"
+msgstr "Eesti keel"
+
+msgid "Russian"
+msgstr "Vene keel"
+
+msgid "Search languages"
+msgstr "Otsi keeli"
+
+msgid "Voice input is not supported in this browser."
+msgstr "Häälisisestus ei ole selles brauseris toetatud."
+
+msgid "No matching language."
+msgstr "Sobivat keelt ei leitud."

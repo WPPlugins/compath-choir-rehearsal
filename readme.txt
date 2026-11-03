@@ -4,7 +4,7 @@ Tags: choir, rehearsal, voice parts, practice tracks, sheet music
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 0.4.71
+Stable tag: 0.4.72
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -99,6 +99,10 @@ Yes. In the song editor, set a voice track’s source to **YouTube** and paste a
 
 == Upgrade Notice ==
 
+= 0.4.72 =
+
+New optional Appearance (Settings → Appearance).
+
 = 0.4.71 =
 
 * Maintenance release.
@@ -113,6 +117,10 @@ Yes. In the song editor, set a voice track’s source to **YouTube** and paste a
 Attaching a PDF or making a song public now requires confirmation that you have rights to the score or that it is public domain. The plugin records who confirmed and when.
 
 == Changelog ==
+
+= 0.4.72 =
+
+* New optional Appearance (Settings → Appearance)
 
 = 0.4.71 =
 

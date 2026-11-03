@@ -1117,6 +1117,18 @@ msgstr "Kui kasutaja kinnitab, et tohib lisada PDF-partituuri, salvestab plugin 
 msgid "Uploaded PDF scores and audio tracks are stored in the site media library and linked to the song."
 msgstr "Üles laaditud PDF-partituurid ja audiorajad salvestatakse saidi meediateeki ja seotakse lauluga."
 
+msgid "Appearance"
+msgstr "Välimus"
+
+msgid "Classic"
+msgstr "Klassikaline"
+
+msgid "New"
+msgstr "Uus"
+
+msgid "New uses a light blue background and white cards for songs and voice tracks. Classic keeps the current look."
+msgstr "Uus kasutab helesinist tausta ning valgeid kaarte laulude ja häälepartiide jaoks. Klassikaline jätab senise ilme."
+
 msgid "Track recommendations for %s"
 msgstr "Soovitused partiile %s"
 

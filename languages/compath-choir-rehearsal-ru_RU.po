@@ -1123,6 +1123,18 @@ msgstr "Когда пользователь подтверждает, что м�
 msgid "Uploaded PDF scores and audio tracks are stored in the site media library and linked to the song."
 msgstr "Загруженные PDF-партитуры и аудиодорожки хранятся в медиатеке сайта и привязаны к песне."
 
+msgid "Appearance"
+msgstr "Оформление"
+
+msgid "Classic"
+msgstr "Классическое"
+
+msgid "New"
+msgstr "Новое"
+
+msgid "New uses a light blue background and white cards for songs and voice tracks. Classic keeps the current look."
+msgstr "Новое включает светло-голубой фон и белые карточки песен и партий. Классическое оставляет текущий вид."
+
 msgid "Track recommendations for %s"
 msgstr "Рекомендации к партии %s"
 

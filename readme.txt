@@ -4,33 +4,36 @@ Tags: choir, rehearsal, voice parts, practice tracks, sheet music
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 0.4.73
+Stable tag: 0.4.74
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Choir rehearsal library for voice part rehearsal: songs, practice tracks, PDF scores, and YouTube.
+Choir rehearsal library for voice part rehearsal: songs, up to 4 voice tracks per song, and sheet music.
 
 == Description ==
 
-Choir Rehearsal is a private choir library for voice part rehearsal. Singers learn their line with practice tracks and follow the score on the song page.
+Choir Rehearsal is a private choir rehearsal library for voice part rehearsal. Singers learn their line with practice tracks and follow a PDF score on the song page.
 
-= Voice part rehearsal =
+= Features =
 
-* Create songs and attach unlimited voice tracks
-* Built-in parts: backing track, bass, baritone, tenor, alto, and soprano, each with 1 and 2, plus Other
+* Create songs and attach up to 4 voice tracks per song
+* Built-in voice parts: backing track, bass, baritone, tenor, alto, and soprano, each with 1 and 2, plus Other
 * Upload an MP3 or WAV from the Media Library, or paste a YouTube link on that track
 * The song page plays the official YouTube video in place. Nothing is downloaded
-* Read a PDF score on the song page, turn pages, and open it full screen
-* Sticky player with play, pause, a waveform, seek, and close
-* Two-octave piano and a metronome from 40 to 208 BPM
-* Record from the microphone in the song editor, with the piano and metronome beside the recorder
-* Song list at /rehearsal/, with badges for a PDF, a public song, and YouTube, and search across titles
+* Read a PDF score on the song page, turn pages, and expand it to full screen
+* The song editor shows that PDF score and turns its pages
+* Sticky player with play, pause, a waveform, seek, close, and a two-octave piano
+* Each voice track shows a waveform next to the part name
+* Song list at /rehearsal/, 20 songs per page, with a badge for a public song and a badge for YouTube
 * Keep a song private, or mark it public so guests can listen
 * Copy a share link from the song page
 * Place the library on any page with the shortcode [choir_rehearsal]
 * Singer listens. Voice Leader manages songs. Administrator opens Settings. Role names stay in English
+* Optional login-only access for the private library
 * The interface is in English, Estonian, and Russian
-* Signed-in members can send feedback from the song list
+* Signed-in members can send feedback from the song list. A confirmation email includes the case number
+* Optional appearance under Settings → Appearance
+* REST API for listing and reading songs
 
 = Sheet music and PDF copyright =
 
@@ -92,12 +95,15 @@ Signed-in users see **Send feedback** under the song list. Logged-out visitors d
 
 Yes, when you have the rights to use that score, or the score is in the public domain. The plugin asks you to confirm this when you attach a PDF and when you make a song public. It records who confirmed and when. Compath does not verify those rights. Arrangements and editions can be copyrighted even if the composition is in the public domain.
 
-
 = Can I use YouTube instead of an audio file? =
 
 Yes. In the song editor, set a voice track’s source to **YouTube** and paste a youtube.com or youtu.be URL. On the song page a button opens the official YouTube embed (video stays visible). This is for listening/reference only — the plugin does not download or convert YouTube audio.
 
 == Upgrade Notice ==
+
+= 0.4.74 =
+
+Readme: corrected the voice-track limit and feature list. Plugin details follow the readme Tested up to value.
 
 = 0.4.73 =
 
@@ -122,6 +128,11 @@ New optional Appearance (Settings → Appearance).
 Attaching a PDF or making a song public now requires confirmation that you have rights to the score or that it is public domain. The plugin records who confirmed and when.
 
 == Changelog ==
+
+= 0.4.74 =
+
+* Readme: corrected track limit and feature list
+* Plugin details: Compatible up to follows the readme Tested up to value
 
 = 0.4.73 =
 
@@ -230,7 +241,6 @@ Attaching a PDF or making a song public now requires confirmation that you have 
 
 = 0.4.51 =
 
-* WordPress.org: full feature set in catalog build (no Lite track cap, mic recording, search, editor Play/PDF gates)
 * WordPress.org: remove global sanitize_title filter; song slugs only via wp_insert_post_data / save_post
 * WordPress.org readme: external services limited to optional documentation link and bundled PDF.js
 
